@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "name": "Solar System",
+  "slides": [
+    {
+      "label": "Saturn",
+      "title": "زُحَل",
+      "body": "عملاق الحلقات الجليدية",
+      "notes": "ما الذي يمنح زحل حلقاته المميزة؟ تخيّلوا قطعًا من الجليد والصخور تدور حول كوكب واحد.",
+      "scene": 0,
+      "align": "right",
+      "speed": 1,
+      "zoom": 1,
+      "size": 1,
+      "color": "#ffffff",
+      "transition": "fade",
+      "font": "Kufi"
+    },
+    {
+      "label": "Mars",
+      "title": "المريخ",
+      "body": "الكوكب الأحمر",
+      "notes": "تمنح أكاسيد الحديد في التربة المريخ لونه الأحمر.",
+      "scene": 1,
+      "align": "right",
+      "speed": 1,
+      "zoom": 1,
+      "size": 1,
+      "color": "#ffffff",
+      "transition": "rise",
+      "font": "Kufi"
+    },
+    {
+      "label": "Neptune",
+      "title": "نبتون",
+      "body": "رياح عاتية في أقاصي النظام الشمسي",
+      "notes": "تخيّل رحلةً إلى أبعد الكواكب الثمانية عن الشمس.",
+      "scene": 2,
+      "align": "right",
+      "speed": 1,
+      "zoom": 1,
+      "size": 1,
+      "color": "#ffffff",
+      "transition": "fade",
+      "font": "Kufi"
+    },
+    {
+      "label": "Moon",
+      "title": "القمر",
+      "body": "رفيق الأرض في الفضاء",
+      "notes": "القمر تابع طبيعي للأرض. نرى سطحه بفضل ضوء الشمس المنعكس عنه.",
+      "scene": 3,
+      "align": "right",
+      "speed": 1,
+      "zoom": 1,
+      "size": 1,
+      "color": "#ffffff",
+      "transition": "rise",
+      "font": "Kufi"
+    },
+    {
+      "label": "Sun",
+      "title": "الشمس",
+      "body": "النجم الذي يضيء عالمنا",
+      "notes": "كل هذه العوالم تتلقى ضوءها من نجم واحد.",
+      "scene": 4,
+      "align": "right",
+      "speed": 1,
+      "zoom": 1,
+      "size": 1,
+      "color": "#ffffff",
+      "transition": "fade",
+      "font": "Kufi"
+    }
+  ]
+}
