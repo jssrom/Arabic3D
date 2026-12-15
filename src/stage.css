@@ -35,3 +35,13 @@ body.show{background:black;overflow:hidden}
 .copy bdi{unicode-bidi:isolate;white-space:nowrap}
 .copy>div{display:block}
 .copy>div:after{display:inline-block;vertical-align:middle;margin-inline-start:1em}
+#speakerBar{position:fixed;top:12px;inset-inline-start:3%;display:flex;align-items:center;gap:12px;max-width:94vw;text-shadow:0 2px 4px #000;z-index:10}
+#speakerBar button{background:#292451ed;border:1px solid #c6b7ff;overflow-wrap:anywhere}
+.host{display:block;width:45px;height:36px;border:2px solid #80faff;background:#172648;border-radius:40%;position:relative;flex:none}
+.host:before,.host:after{content:"";position:absolute;left:10px;top:8px;background:cyan;width:5px;height:6px;border-radius:4px;box-shadow:16px 0 cyan}
+.host:after{left:14px;top:22px;width:13px;height:2px;box-shadow:none}
+.host.speaking:after{animation:say .19s infinite alternate}
+@keyframes say{to{transform:scaleY(4)}}
+@media(prefers-reduced-motion:reduce){.host.speaking:after{animation:none}}
+#controls button[aria-pressed=true]{background:#645299}
+@media(max-width:520px){#controls{gap:0;max-width:99vw}#controls button{padding:8px 6px;min-width:28px}#controls span{min-width:42px}}

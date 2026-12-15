@@ -46,6 +46,7 @@ function option(parent,key,content,fn){
   const b=document.createElement('button');label(b,key);b.innerHTML=content;b.onclick=fn;$(parent).append(b);return b;
 }
 function language(){
+  directorLabels();
   document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
   all('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
   all('[data-icon]').forEach(el=>{
@@ -110,9 +111,9 @@ document.fonts.addEventListener('loadingdone',fitThumbs);
 function sync(){
   const s=current();
   for(const k of ['zoom','size','speed'])document.querySelector('output[for="'+k+'"]').textContent=k==='speed'?s[k]+'×':Math.round(s[k]*100)+'%';
-  const enabled=stage.live && (s.scene<6||s.scene===8);
+  const enabled=stage.live && (s.scene<6||s.scene>=8);
   $('speed').disabled=!enabled;
-  $('zoom').disabled=!enabled||(!stage.gpu&&s.scene!==8);
+  $('zoom').disabled=!enabled||(!stage.gpu&&s.scene<8);
   $('motion').disabled=!enabled||!s.speed;
   $('motion').innerHTML=icon(stage.playing?'pause':'play');
   label($('motion'),stage.playing?'pause':'play');
@@ -165,13 +166,13 @@ function add(duplicate){
   if(deck.slides.length>=100)return toast('max');
   action(()=>{
     const slide=duplicate?{...current()}:{...Model.defaults,scene:6,title:t('placeholder'),align:ar?'right':'left'};
-    deck.slides.splice(++index,0,slide);
+    Model.change(deck.slides,()=>deck.slides.splice(++index,0,slide));
   });
   if(!duplicate){tab(false);$('title').focus();$('title').select()}
 }
 all('.add').forEach(b=>b.onclick=()=>add(false));
 $('duplicate').onclick=()=>add(true);
-$('delete').onclick=()=>action(()=>{deck.slides.splice(index,1);index=Math.min(index,deck.slides.length-1)});
+$('delete').onclick=()=>action(()=>{Model.change(deck.slides,()=>deck.slides.splice(index,1));index=Math.min(index,deck.slides.length-1)});
 $('lang').onclick=()=>{ar=!ar;try{localStorage.setItem('arabic3d:lang',ar?'ar':'en')}catch{}language()};
 $('motion').onclick=()=>{stage.toggle();sync()};
 $('replay').onclick=()=>stage.show(current(),true);
@@ -192,7 +193,7 @@ function start(full){
 $('present').onclick=()=>start(false);
 $('expand').onclick=()=>start(true);
 document.addEventListener('keydown',e=>{
-  if(document.body.classList.contains('show')||$('menu').open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  if(document.body.classList.contains('show')||document.querySelector('dialog[open]')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
   if(e.ctrlKey||e.metaKey){
     if(e.key.toLowerCase()==='z'){e.preventDefault();$(e.shiftKey?'redo':'undo').click()}
     return;
@@ -229,7 +230,7 @@ $('fileMenu').onclick=()=>dialog('file',[
   ['new','plus',()=>load(Model.validate({version:1,name:t('untitled'),slides:[{title:t('placeholder'),scene:6,align:ar?'right':'left'}]}))],
   ['open','open',()=>$('import').click()],['engineering','sliders',()=>load(Model.validate(ENGINEERING))],['sample','cube',()=>load(Model.sample())],['undo','undo',$('undo').onclick],['redo','redo',$('redo').onclick]
 ]);
-$('export').onclick=()=>dialog('export',[['player','play',player],['json','download',()=>download(JSON.stringify(deck,null,2),'application/json','.json')]],'backup');
+$('export').onclick=()=>dialog('export',[['player','play',player],['movie','play',movie],['json','download',()=>download(JSON.stringify(deck,null,2),'application/json','.json')]],'backup');
 $('import').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   e.target.value='';

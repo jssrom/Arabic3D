@@ -1,5 +1,7 @@
 # Arabic3D Studio
 
+[Director guide](CINEMA.md) · Open **dist/city.html** to try a branching story without changing your project.
+
 **Build an Arabic or English presentation and take it offline in one HTML file.**
 
 [الدليل العربي](README.ar.md) · [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md)
@@ -54,6 +56,6 @@ The shader traces an orthographic ray through a sphere and an inclined ring plan
 
 ## Scope of 0.2.0
 
-Up to 100 slides per deck. Each slide accepts an overline (45 UTF-16 units), title (90), subtitle (260), and private speaker notes (4000). Long text shrinks to fit. Prefer concise text and preview before presenting. This version supports the bundled backgrounds and its own JSON format. It does not import PowerPoint files or render video.
+Up to 100 slides per deck. Each slide accepts an overline (45 UTF-16 units), title (90), subtitle (260), and private speaker notes (4000). Long text shrinks to fit. Prefer concise text and preview before presenting. This version supports the bundled backgrounds and its own JSON format. It exports silent 720p video on compatible browsers. PowerPoint import is unsupported.
 
 Code and original visuals are distributed under the [MIT license](LICENSE). Embedded Inter and Noto fonts are covered by the SIL Open Font License in [Inter-LICENSE](assets/Inter-LICENSE.txt) and [Noto-LICENSE](assets/Noto-LICENSE.txt).
