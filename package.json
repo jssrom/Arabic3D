@@ -1,0 +1,12 @@
+{
+  "name": "arabic3d-studio",
+  "version": "0.2.0",
+  "description": "Offline bilingual Arabic and English WebGL presentation editor",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node tools/build.js",
+    "test": "node tools/build.js && node --test tests/*.test.js"
+  }
+}
