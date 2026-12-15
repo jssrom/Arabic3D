@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arabic3D Studio</title>
+<style id="base">/*BASE*/</style><style>/*EDITOR*/</style>
+</head>
+<body>
+<header>
+  <div class="brand" dir="ltr"><svg viewBox="0 0 36 36"><path fill="#a18aff" d="M2 11L18 2L34 11L18 20Z"/><path fill="#825df3" d="M2 15L18 24L34 15V21L18 30L2 21Z"/><path fill="#cbbfff" d="M2 25L18 34L34 25L18 30Z"/></svg>Arabic<span>3D</span></div>
+  <i></i>
+  <div class="project"><input id="name" dir="auto" maxlength="64" data-tip="name"><button id="fileMenu" data-icon="down" data-tip="file"></button></div>
+  <span id="status"></span><div class="grow"></div>
+  <div class="history"><button id="undo" data-icon="undo" data-tip="undo"></button><button id="redo" data-icon="redo" data-tip="redo"></button></div>
+  <i></i>
+  <button id="lang" data-icon="globe"><span data-t="language"></span></button>
+  <button id="export" class="secondary" data-icon="download" data-tip="export"><span data-t="export"></span></button>
+  <button id="present" class="primary" data-icon="play" data-tip="present"><span data-t="present"></span></button>
+</header>
+<main>
+  <aside id="strip">
+    <div class="railTitle"><strong data-t="slides"></strong><span id="total"></span><div class="grow"></div><button class="add" data-icon="plus" data-tip="add"></button></div>
+    <div id="thumbs"></div>
+    <div class="addRow"><button class="add secondary" data-icon="plus"><span data-t="add"></span></button></div>
+  </aside>
+  <section id="workspace">
+    <div id="desk">
+      <div id="board">
+        <div class="row" id="context"><span id="slideNo"></span><span class="ratio" dir="ltr">16:9</span><div class="grow"></div>
+          <button id="earlier" data-icon="up" data-tip="earlier"></button><button id="later" data-icon="down" data-tip="later"></button>
+          <i></i><button id="duplicate" data-icon="copy" data-tip="duplicate"></button><button id="delete" data-icon="trash" data-tip="delete"></button>
+        </div>
+        <!--FRAME-->
+        <div class="transport" dir="ltr">
+          <button id="prev" data-icon="prev" data-tip="prev"></button><span id="pagination"></span><button id="next" data-icon="next" data-tip="next"></button>
+          <i></i><button id="motion"></button>
+          <button id="expand" data-icon="expand" data-tip="full"></button>
+        </div>
+      </div>
+    </div>
+    <div id="notesArea"><button id="notesToggle" data-icon="note" aria-expanded="false"><span data-t="notes"></span><span class="grow"></span><b data-icon="up"></b></button>
+    <textarea id="notes" dir="auto" maxlength="4000" hidden data-tip="notes"></textarea></div>
+  </section>
+  <aside id="inspector">
+    <div class="tabs"><button id="editTab" data-icon="sliders"><span data-t="content"></span></button><button id="styleTab" data-icon="spark"><span data-t="motion"></span></button></div>
+    <section id="edit">
+      <div class="group">
+        <strong data-t="text" data-icon="type"></strong>
+        <label><span data-t="label"></span><input id="label" maxlength="45" dir="auto"></label>
+        <label><span data-t="title"></span><input id="title" maxlength="90" dir="auto"></label>
+        <label><span data-t="body"></span><textarea id="body" maxlength="260" dir="auto"></textarea></label>
+        <div id="align" class="segment" dir="ltr"></div>
+      </div>
+      <div class="group"><strong data-icon="cube" data-t="scene"></strong><div id="objects"></div></div>
+    </section>
+    <section id="style" hidden>
+      <div class="group"><strong data-icon="type" data-t="type"></strong>
+      <label><span data-t="font"></span><select id="font"><option value="Kufi">Noto Kufi Arabic</option><option value="Sans">Noto Sans Arabic</option></select></label>
+      <label><span data-t="size"></span><output for="size"></output><input type="range" id="size" min=".55" max="1.35" step=".05"></label>
+      <div id="colors"></div></div>
+      <div class="group"><strong data-icon="spark" data-t="anim"></strong>
+      <label><span data-t="transition"></span><select id="transition"><option value="fade" data-t="fade"></option><option value="rise" data-t="rise"></option><option value="cut" data-t="cut"></option></select></label>
+      <label><span data-t="speed"></span><output for="speed"></output><input type="range" id="speed" min="0" max="2" step=".1"></label>
+      <label><span data-t="zoom"></span><output for="zoom"></output><input type="range" id="zoom" min=".65" max="1.35" step=".05"></label>
+      <button class="secondary" id="replay" data-icon="play"><span data-t="preview"></span></button>
+      <p id="gpu"></p></div>
+    </section>
+  </aside>
+</main>
+<dialog id="menu"><div class="row"><strong></strong><button data-icon="close" data-tip="close"></button></div><div id="options"></div></dialog>
+<input id="import" hidden type="file" accept=".json,application/json">
+<div id="alert" role="status" hidden></div>
+<script id="resources">/*DATA*/</script>
+<script id="runtime">/*RUNTIME*/</script>
+<script>/*APP*/</script>
+</body></html>

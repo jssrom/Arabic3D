@@ -1,0 +1,38 @@
+const labels={
+  name:['Presentation name','اسم العرض'],file:['File','ملف'],language:['العربية','EN'],export:['Export','تصدير'],present:['Present','عرض'],
+  undo:['Undo','تراجع'],redo:['Redo','إعادة'],slides:['Slides','الشرائح'],slide:['Slide','شريحة'],add:['Add slide','إضافة شريحة'],
+  earlier:['Move earlier','تقديم الشريحة'],later:['Move later','تأخير الشريحة'],duplicate:['Duplicate','نسخ الشريحة'],delete:['Delete','حذف الشريحة'],
+  prev:['Previous slide','السابقة'],next:['Next slide','التالية'],full:['Fullscreen presentation','عرض بملء الشاشة'],
+  pause:['Pause motion','إيقاف الحركة'],play:['Play motion','تشغيل الحركة'],notes:['Speaker notes','ملاحظات المتحدث'],
+  content:['Content','المحتوى'],motion:['Design','التصميم'],text:['Slide text','نص الشريحة'],label:['Overline','العنوان العلوي'],
+  title:['Title','العنوان'],body:['Subtitle','العنوان الفرعي'],scene:['Background','الخلفية'],type:['Typography','الخطوط'],font:['Title font','خط العنوان'],
+  size:['Title size','حجم العنوان'],anim:['Motion','الحركة'],transition:['Transition','الانتقال'],fade:['Fade','تلاشي'],rise:['Rise','صعود'],cut:['None','بدون'],
+  speed:['Motion speed','سرعة الحركة'],zoom:['Object size','حجم المجسم'],preview:['Preview transition','معاينة الانتقال'],
+  close:['Close','إغلاق'],left:['Left','يسار'],right:['Right','يمين'],center:['Center','توسيط'],saved:['Saved locally','محفوظ محليًا'],unsaved:['Export to save','صدّر للحفظ'],
+  player:['Presentation (.html)','عرض مستقل (.html)'],json:['Editable deck (.json)','ملف قابل للتعديل (.json)'],
+  backup:['Save a JSON copy to keep editing. The standalone presentation excludes speaker notes.','احفظ نسخة JSON لمواصلة التحرير. لا يتضمن العرض المستقل ملاحظات المتحدث.'],
+  sample:['Load sample deck','فتح العرض التجريبي'],new:['New presentation','عرض جديد'],open:['Open JSON file','فتح ملف JSON'],
+  replace:['Replace this deck?','استبدال العرض؟'],replaceText:['This replaces the local deck. Export a copy first if you want to keep it.','سيحل العرض الجديد محل العرض المحلي. صدّر نسخة أولاً للاحتفاظ به.'],
+  confirm:['Replace deck','استبدال العرض'],cancel:['Cancel','إلغاء'],error:['Invalid Arabic3D file','ملف غير صالح'],max:['Limit of 100 slides','الحد الأقصى ١٠٠ شريحة'],
+  hint:['WebGL active · Move the pointer over the slide to tilt the scene.','WebGL نشط. حرّك المؤشر فوق الشريحة لإمالة المشهد.'],
+  still:['Still background. Choose a planet for motion.','خلفية ثابتة. اختر كوكبًا للحركة.'],
+  sky:['Star field animation · Planet rendering requires WebGL.','حركة النجوم نشطة. يتطلب تحريك الكواكب دعم WebGL.'],
+  fallback:['WebGL unavailable. Using still backgrounds.','تعذّر تشغيل WebGL. تُعرض خلفيات ثابتة.'],
+  8:['Gears','تروس'],engineering:['Gear ratio example','مثال نقل الحركة'],gears:['Track both markers. The smaller gear turns twice as fast.','تتبّع العلامتين. يدور الترس الصغير بضعف سرعة الكبير.'],
+  0:['Saturn','زحل'],1:['Mars','المريخ'],2:['Neptune','نبتون'],3:['Moon','القمر'],4:['Sun','الشمس'],5:['Uranus','أورانوس'],6:['Dusk','الغسق'],7:['Ink','الحبر'],
+  untitled:['Untitled','بلا عنوان'],placeholder:['Your title','عنوان الشريحة'],paused:['Motion is paused','الحركة متوقفة'],
+  white:['White','أبيض'],violet:['Lilac','بنفسجي'],gold:['Gold','ذهبي'],mint:['Mint','نعناعي']
+};
+const icons={
+  globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2C6 7 6 17 12 22C18 17 18 7 12 2',
+  plus:'M12 5v14M5 12h14',play:'M6 4L20 12L6 20Z',pause:'M8 5V19M16 5V19',up:'M6 15l6-6 6 6',down:'M6 9l6 6 6-6',
+  prev:'M15 5L8 12l7 7',next:'M9 5l7 7-7 7',copy:'M9 9h12v12H9ZM15 6V3H3V15H6',close:'M6 6l12 12M6 18L18 6',
+  download:'M12 3V15M7 10l5 5 5-5M4 15v5h16v-5',open:'M3 19V5h7l2 3h8v3M3 19h16l3-8H6Z',
+  trash:'M3 6h18M6 6l1 15h10l1-15M9 5V3h6v2M10 10v7M14 10v7',undo:'M9 4L3 10l6 6M3 10h11q7 0 7 9',
+  redo:'M15 4l6 6-6 6M21 10H10q-7 0-7 9',type:'M4 7V4h16v3M12 4v16M8 20h8',check:'M5 12l4 4 10-10',
+  note:'M4 3h16v12l-6 6H4ZM14 21v-6h6M8 8h8M8 12h5',expand:'M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15',
+  sliders:'M3 7h5M12 7h9M3 17h9M16 17h5M8 4h4v6H8ZM12 14h4v6h-4Z',spark:'M10 3q0 9 8 10-8 1-8 9-1-8-8-9Q9 12 10 3ZM19 2v6M16 5h6',
+  cube:'M12 2l9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10',
+  left:'M3 5h18M3 10h12M3 15h18M3 20h10',right:'M3 5h18M9 10h12M3 15h18M11 20h10',center:'M3 5h18M6 10h12M3 15h18M7 20h10',
+  save:'M6 18a5 5 0 0 1-1-10 7 7 0 0 1 13 1 4.5 4.5 0 0 1 0 9M9 15l3 3 6-6'
+};
