@@ -4,7 +4,7 @@ const pad=n=>String(n).padStart(2,'0');
 const storage='arabic3d:1';
 let deck=Model.sample(),index=0,ar=false,historyList=[],future=[],groupKey,saveOK=true;
 try{
-  ar=localStorage.getItem('arabic3d:lang')==='ar';
+  ar=(localStorage.getItem('arabic3d:lang')||navigator.language.slice(0,2))==='ar';
   const local=localStorage.getItem(storage);
   if(local)deck=Model.validate(JSON.parse(local));
 }catch{saveOK=false}
@@ -239,4 +239,4 @@ $('import').onchange=async e=>{
     load(Model.validate(JSON.parse(await f.text())));
   }catch{toast('error')}
 };
-tab(false);language();
+tab(false);language();initCommands();
