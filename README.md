@@ -1,5 +1,7 @@
 # Arabic3D Studio
 
+[Use commands](COMMANDS.md) · Type “Create a presentation about solar energy with 6 slides” in the box above the canvas and press **Run**.
+
 [Director guide](CINEMA.md) · Open **dist/city.html** to try a branching story without changing your project.
 
 **Build an Arabic or English presentation and take it offline in one HTML file.**

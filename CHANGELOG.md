@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0
+
+Create and revise slides with Arabic and English commands, paste structured notes, undo edits and recover the previous deck. See COMMANDS.md for supported commands and limits.
+
 ## 0.4.0
 
 Silent video export, animated assembly, time lapse, mood timeline, spatial sound, local direction and optional browser model roles. See CINEMA.md.

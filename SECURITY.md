@@ -4,4 +4,4 @@ Please use GitHub private vulnerability reporting if the repository owner has en
 
 The editor imports validated JSON and treats slide text as plain text. Exported HTML contains JavaScript. Treat HTML from someone else as executable content. For editable files from other authors, prefer JSON imported through a trusted copy of the editor.
 
-Only the latest 0.4.x build is in scope for this initial development cycle.
+Only the latest 0.5.x build is in scope for this initial development cycle.
