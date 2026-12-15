@@ -19,7 +19,7 @@ test('unsupported decks are rejected before import',()=>{
     assert.throws(()=>Model.validate(value));
 });
 test('slide bounds and enums are enforced',()=>{
-  for(const item of [{speed:NaN},{title:42},{title:'x'.repeat(91)},{scene:9},{scene:'1'},{color:'url(x)'},{align:'top'},{font:'arial'},{zoom:Infinity},{transition:'run()'}])
+  for(const item of [{speed:NaN},{title:42},{title:'x'.repeat(91)},{scene:13},{scene:'1'},{color:'url(x)'},{align:'top'},{font:'arial'},{zoom:Infinity},{transition:'run()'}])
     assert.throws(()=>Model.validate(deck(item)));
 });
 test('unknown fields are discarded',()=>{
