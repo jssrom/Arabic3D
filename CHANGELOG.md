@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0
+
+Silent video export, animated assembly, time lapse, mood timeline, spatial sound, local direction and optional browser model roles. See CINEMA.md.
+
+## 0.3.0
+
+Director, four projected worlds, PDF excerpts, timed branching, stereo tone, local speech and a standalone Arabic demo. See CINEMA.md.
+
 ## 0.2.0 · Engineering example
 
 - Animate a 16-tooth driver and a 32-tooth gear in SVG with synchronized, opposite rotations.
