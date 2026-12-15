@@ -2,6 +2,7 @@ function presentation(stage,deck,start,exit){
   let i=start, timer, touch;
   const controls=document.createElement('div');
   controls.id='controls';controls.dir='ltr';
+  const cinema=cues(controls,deck,go);
   const abort=new AbortController();
   function on(node,key,fn){node.addEventListener(key,fn,{signal:abort.signal})}
   function button(name,d,fn){
@@ -19,6 +20,7 @@ function presentation(stage,deck,start,exit){
   function go(n){
     i=Math.max(0,Math.min(deck.slides.length-1,n));
     stage.show(deck.slides[i],true);
+    cinema.show(deck.slides[i],i);
     count.textContent=(i+1)+' / '+deck.slides.length;
     prev.disabled=i===0;next.disabled=i===deck.slides.length-1;
     sync();reveal();
@@ -26,7 +28,7 @@ function presentation(stage,deck,start,exit){
   function quit(){
     if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
     if(!exit){go(0);return}
-    abort.abort();clearTimeout(timer);controls.remove();
+    cinema.stop();abort.abort();clearTimeout(timer);controls.remove();
     document.body.classList.remove('show');exit(i);
   }
   const prev=button('Previous','M15 5L8 12L15 19',()=>go(i-1));

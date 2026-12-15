@@ -140,3 +140,12 @@ dialog .row{justify-content:space-between;margin:0 0 12px 9px}
 }
 .show #strip,.show #inspector{display:none}
 #thumbs .copy{white-space:normal}
+#studio{width:min(94vw,660px);max-height:88dvh;overflow:auto}
+#studio .filmGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+#studio input,#studio select,#studio textarea{display:block;width:100%;background:#13141c;border:1px solid #474961;border-radius:8px;padding:8px;margin:5px 0}
+#studio textarea{height:86px}
+#studio details{margin:14px 0;color:#cfc3ff;cursor:pointer}
+#studio pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:2}
+#studio p{color:#c1c3d1}
+#context #direct{color:#d5ceff;background:#383351}
+#studio .arc{display:flex;align-items:flex-end;gap:4px;overflow:auto;padding:8px 0}#studio .arc button{white-space:nowrap}#studio summary{padding:8px}

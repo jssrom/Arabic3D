@@ -6,7 +6,7 @@ function createStage(root, vertex, fragment, posters){
   const machine=gears.querySelector('[data-machine]');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let gl, program, uniforms={}, slide, playing=!reduced.matches;
-  let t=0, last=0, frame, x=0, y=0, tx=0, ty=0, dirty=true;
+  let origin=0,prior=null,t=0, last=0, frame, x=0, y=0, tx=0, ty=0, dirty=true;
   function setup(){
     try{
       gl=canvas.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:true});
@@ -69,7 +69,7 @@ function createStage(root, vertex, fragment, posters){
   function draw(now){
     frame=0;
     if(!slide)return;
-    const moving=playing && slide.speed>0 && (slide.scene<6 || slide.scene===8);
+    const moving=playing && slide.speed>0 && (slide.scene<6 || slide.scene>=8);
     if(!dirty && !moving)return;
     if(!dirty && now-last<32){wake();return}
     if(moving){
@@ -77,6 +77,11 @@ function createStage(root, vertex, fragment, posters){
       x+=(tx-x)*.085;y+=(ty-y)*.085;
     }
     last=now;dirty=false;
+    if(slide.scene>=9){
+      sky.hidden=false;canvas.hidden=true;world(ctx,slide,t,t-origin,prior);
+      if(moving)wake();
+      return;
+    }
     if(slide.scene===8){
       gearAngles(t).forEach((angle,i)=>wheels[i].setAttribute('transform','rotate('+angle+')'));
       if(moving)wake();
@@ -110,6 +115,9 @@ function createStage(root, vertex, fragment, posters){
   document.addEventListener('visibilitychange',wake);
   document.fonts.addEventListener('loadingdone',fit);
   function show(s,animate=false){
+    const keep=slide?.scene===s.scene&&s.transition==='smart';
+    if(animate){prior=keep?shotPose(slide,t-origin,prior):null;origin=keep?t:0}
+    else{prior=null;origin=t}
     slide=s;
     root.dataset.align=s.align;
     gears.hidden=s.scene!==8;
@@ -129,12 +137,14 @@ function createStage(root, vertex, fragment, posters){
     title.style.color=s.color;
     fit();
     if(animate){
-      x=y=tx=ty=t=0;
+      if(!keep)x=y=tx=ty=t=0;
       if(!reduced.matches && s.transition!=='cut'){
         const rise=s.transition==='rise';
         copy.getAnimations().forEach(a=>a.cancel());
         copy.animate([{opacity:0,translate:rise?'0 12%':'0 0'},{opacity:1,translate:'0 0'}],{duration:560,easing:'ease-out'});
-        root.animate([{opacity:.38},{opacity:1}],{duration:350});
+        if(s.transition==='intro')root.animate([{clipPath:'inset(49% 0)'},{clipPath:'inset(0)'}],{duration:1300});
+        else if(s.transition==='wipe')root.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{duration:700});
+        else if(!keep)root.animate([{opacity:.38},{opacity:1}],{duration:350});
       }
     }
     dirty=true;wake();
