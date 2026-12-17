@@ -27,6 +27,8 @@ const Commands=(()=>{
  function style(str){
   const x=norm(str),a={};
   for(const [re,key,val] of [[/مطر|rain/,'weather','rain'],[/ثلج|snow/,'weather','snow'],[/ضباب|fog/,'weather','mist'],[/صافي|clear weather/,'weather','clear'],[/ليل|night/,'light','night'],[/فجر|شروق|dawn/,'light','dawn'],[/نهار|daylight/,'light','day'],[/ذهبي|gold/,'color','#ffda9e'],[/بنفسجي|purple/,'color','#dbc5ff'],[/ابيض|white/,'color','#ffffff'],[/فيروزي|mint/,'color','#a3f4ec'],[/سينمائي|cinematic/,'transition','smart'],[/اقتراب|push in/,'camera','push'],[/ثابت|static/,'camera','still']])if(re.test(x))a[key]=val;
+  for(const [re,k,v] of [[/مدار|orbit/,'camera','orbit'],[/تتبع|tracking/,'camera','track'],[/ارتفاع|crane/,'camera','crane'],[/عاصف|storm/,'light','storm'],[/مسح|wipe/,'transition','wipe'],[/تلاشي|fade/,'transition','fade'],[/صعود|rise/,'transition','rise']])if(re.test(x))a[k]=v;
+  const tint=x.match(/(?:صبغة|tint)\s*(#[a-f0-9]{6})/);if(tint)a.tint=tint[1];
   const dur=x.match(/(\d+)\s*(?:ثوان|ثاني[ةه]|seconds?|secs?)/);
   if(dur)a.seconds=+dur[1];
   return a;
@@ -127,10 +129,10 @@ function initCommands(){
  ['Create a deck about my project\nGoal: Reduce waiting time\nMethod: Simpler forms\nNext step: Test the new process','أنشئ عرضًا عن مشروعي\nالهدف: تقليل وقت الانتظار\nالطريقة: تبسيط النماذج\nالخطوة التالية: اختبار الإجراء الجديد']
  ];
  function refresh(){
-  input.placeholder=samples[0][+ar];input.setAttribute('aria-label',l('Presentation command','أمر إنشاء العرض أو تعديله'));
+  $('searchDeck').textContent=l('Search & create','ابحث وأنشئ');input.placeholder=samples[0][+ar];input.setAttribute('aria-label',l('Presentation command','أمر إنشاء العرض أو تعديله'));
   $('previousDeck').textContent=l('Previous deck','العرض السابق');submit.textContent=l('Run','نفّذ');$('commandHelp').textContent=l('Examples','أمثلة');
   $('commandUndo').textContent=l('Undo','تراجع');
-  $('commandHint').textContent=l('Local commands · Paste your notes below the first line.','أوامر محلية · الصق معلوماتك تحت سطر الأمر.');
+  $('commandHint').textContent=l('Search shares the topic with Wikipedia & Commons. Run stays local.','البحث يرسل الموضوع لويكيبيديا وكومنز. «نفّذ» محلي.');
   const list=$('commandList');list.replaceChildren();
   for(const pair of samples){
    const b=document.createElement('button');b.type='button';b.textContent=pair[+ar].split('\n')[0]+(pair[+ar].includes('\n')?' +':'');
@@ -162,7 +164,18 @@ function initCommands(){
   e.preventDefault();const raw=input.value.trim();if(!raw||submit.disabled)return;
   $('commandList').hidden=true;
   try{
-   let result=Commands.run(raw,deck,index);
+   let result;
+   if(e.submitter===$('searchDeck')){
+    if(raw.includes('\n')||raw.startsWith('{'))return show(l('Enter just a public topic or one command.','أدخل موضوعًا عامًا أو أمرًا من سطر واحد فقط.'),true);
+    const req=Commands.create(raw).deck,before=snapshot();
+    submit.disabled=$('searchDeck').disabled=true;
+    show(l('Searching Wikipedia… ','أبحث في ويكيبيديا… ')+req.name);
+    let r;
+    try{r=await research(req,title=>show(title+l(' · Finding images…',' · أبحث عن الصور…')))}
+    catch{return show(l('No article available. Try a different topic or paste text below your command and use Run.','تعذّر جلب المقال. جرّب موضوعًا آخر أو الصق النص أسفل الأمر واختر «نفّذ».'),true)}
+    if(snapshot()!==before||raw!==input.value.trim())return show(l('Project changed. Retry.','تغيّر المشروع، أعد البحث.'),true);
+    result={...r,kind:'online',index:0};
+   }else result=Commands.run(raw,deck,index);
    if(result.kind==='undo')return $('commandUndo').click();
    if(result.kind==='go'){selectSlide(result.index);show(t('slide')+' '+(index+1));return}
    if(result.kind==='play'){selectSlide(0);start(false);return}
@@ -180,13 +193,14 @@ function initCommands(){
    action(()=>{deck=result.deck;index=result.index;tab(false)});
    input.value='';input.rows=2;
    show(result.kind==='edit'?l('Updated slide ','تم التعديل · شريحة ')+(index+1):deck.slides.length+' · '+({
+    online:result.count+l(' content slides + credits · ',' شرائح محتوى + صفحة مصادر · ')+result.pics+l(' images · Check relevance and credits',' صور · راجع تطابقها مع النص'),
     ready:l('Slides from local content','شرائح من محتوى محلي'),text:l('Slides from your notes','شرائح من نصك'),
     ai:l('Local AI draft · review facts','مسودة بالذكاء المحلي · راجع الحقائق'),
     outline:l('Outline only · paste source text for details','مخطط مبدئي · أضف نصّك تحت الأمر لتعبئة المحتوى')
    })[result.kind]);
   }catch(err){
    show(({count:l('Choose 1–100 slides.','اختر من شريحة واحدة إلى ١٠٠.'),index:l('Slide not found.','رقم الشريحة غير موجود.'),topic:l('Specify a topic after “about”.','اكتب الموضوع بعد كلمة «عن».'),seconds:l('Choose 2–180 seconds.','اختر مدة من ثانيتين إلى ١٨٠ ثانية.')})[err.message]||l('Try an example or a shorter command.','لم أفهم الأمر. اختر مثالًا أو جرّب أمرًا أقصر.'),true);
-  }finally{submit.disabled=false}
+  }finally{submit.disabled=$('searchDeck').disabled=false}
  };
  const prior=$('previousDeck');
  try{prior.hidden=!localStorage.getItem('arabic3d:previous')}catch{}

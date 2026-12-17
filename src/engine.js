@@ -118,7 +118,7 @@ function createStage(root, vertex, fragment, posters){
     const keep=slide?.scene===s.scene&&s.transition==='smart';
     if(animate){prior=keep?shotPose(slide,t-origin,prior):null;origin=keep?t:0}
     else{prior=null;origin=t}
-    slide=s;
+    slide=s;showArt(root,s);
     root.dataset.align=s.align;
     gears.hidden=s.scene!==8;
     poster.hidden=!gears.hidden;

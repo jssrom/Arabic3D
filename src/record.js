@@ -1,13 +1,14 @@
-Object.assign(labels,{movie:['Video · 720p','فيديو · 720p']});
+Object.assign(labels,{movie:['Video · 720/1080p','فيديو · 720/1080p']});
 function movie(){
  const box=$('studio'),l=(a,b)=>ar?b:a;
  box.replaceChildren();
  function add(tag,text){const e=document.createElement(tag);box.append(e);if(text)e.textContent=text;return e}
  const plan=timeline(deck.slides);
- const type=window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream&&['video/mp4;codecs=avc1.42E01F','video/mp4','video/webm;codecs=vp8','video/webm'].find(k=>MediaRecorder.isTypeSupported(k));
+ const type=window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream&&['video/mp4','video/webm;codecs=vp8','video/webm'].find(k=>MediaRecorder.isTypeSupported(k));
  const format=type?.includes('mp4')?'MP4':'WebM';
- add('h3',type?format+' · 720p · '+plan.time+'s':l('Recording unavailable','التسجيل غير متاح هنا'));
+ add('h3',type?format+' · 720/1080p · '+plan.time+'s':l('Recording unavailable','التسجيل غير متاح هنا'));
  add('p',l('Keep this window visible. Silent linear playback. Planets and gears use poster art. Notes and choices excluded.','أبقِ النافذة ظاهرة. الفيديو صامت ويعرض اللقطات بالترتيب. يستخدم صورًا للكواكب والتروس ويستبعد الملاحظات وخيارات الجمهور.'));
+ const resolution=add('select');for(const h of [720,1080])resolution.add(new Option(h+'p',h));
  const canvas=add('canvas');canvas.width=1280;canvas.height=720;canvas.style.width='100%';
  const info=add('p'),start=add('button',l('Record','بدء التسجيل')),cancel=add('button',l('Close','إغلاق'));
  start.className='primary';start.disabled=!type;
@@ -18,9 +19,10 @@ function movie(){
  cancel.onclick=()=>box.close();
  box.addEventListener('close',()=>{disposed=true;cleanup();if(url)URL.revokeObjectURL(url)},{once:true});
  start.onclick=async()=>{
-  start.disabled=true;
+  start.disabled=resolution.disabled=true;canvas.height=+resolution.value;canvas.width=canvas.height*16/9;
   try{
    const images=[],parts=[],ctx=canvas.getContext('2d');
+   images.art=await loadArt(deck.slides);
    await Promise.all([...new Set(deck.slides.map(s=>s.scene))].filter(i=>i<9).map(async i=>{
     const img=images[i]=new Image();img.src=POSTERS[i];await img.decode();
    }));

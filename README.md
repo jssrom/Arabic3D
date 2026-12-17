@@ -1,5 +1,7 @@
 # Arabic3D Studio
 
+**Search & create** · Enter a public topic or a single command. Optional online search retrieves Wikipedia excerpts and Commons images, up to 12 content slides and 6 images plus a credit page. Review accuracy, image matches and licenses before sharing. Run stays local. Drag added elements, pull the corner to resize, and use the toolbar for opacity and rotation. Save large projects as JSON.
+
 [Use commands](COMMANDS.md) · Type “Create a presentation about solar energy with 6 slides” in the box above the canvas and press **Run**.
 
 [Director guide](CINEMA.md) · Open **dist/city.html** to try a branching story without changing your project.

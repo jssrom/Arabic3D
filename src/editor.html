@@ -26,9 +26,10 @@
   <section id="workspace">
     <form id="commands">
       <div class="commandLine"><textarea id="commandText" dir="auto" maxlength="50000" rows="2" required></textarea><button class="primary" id="commandRun" type="submit"></button></div>
-      <div class="commandMeta"><button type="button" id="commandHelp"></button><button type="button" id="commandUndo"></button><button type="button" id="previousDeck" hidden>↶ AR / EN</button><span id="commandHint"></span></div>
+      <div class="commandMeta"><button type="submit" id="searchDeck"></button><button type="button" id="commandHelp"></button><button type="button" id="commandUndo"></button><button type="button" id="previousDeck" hidden>↶ AR / EN</button><span id="commandHint"></span></div>
       <div id="commandList" hidden></div><div id="commandStatus" role="status"></div>
     </form>
+    <div id="artBar"></div><div id="artEdit"></div>
     <div id="desk">
       <div id="board">
         <div class="row" id="context"><span id="slideNo"></span><button id="direct" data-t="direct"></button><div class="grow"></div>
