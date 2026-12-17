@@ -29,7 +29,7 @@ function snapshot(){return JSON.stringify({deck,index})}
 function record(key){
   if(!key||key!==groupKey){
     historyList.push(snapshot());
-    if(historyList.length>60)historyList.shift();
+    while(historyList.length>60||historyList.length>1&&historyList.reduce((n,a)=>n+a.length,0)>32000000)historyList.shift();
   }
   groupKey=key;future=[];
 }
@@ -70,7 +70,7 @@ function mark(el,active){
 }
 function miniature(b,s,i){
   const frame=b.querySelector('.mini');
-  frame.dataset.align=s.align;
+  frame.dataset.align=s.align;showArt(frame,s);
   const img=frame.querySelector('img');
   if(img.getAttribute('src')!==POSTERS[s.scene])img.src=POSTERS[s.scene];
   img.style.transform='scaleX('+(s.align==='left'?-1:1)+') scale('+Math.max(s.zoom,1)+')';
@@ -131,7 +131,7 @@ function render(animate=false){
   $('later').disabled=$('next').disabled=index===n-1;
   $('delete').disabled=n===1;
   for(const k of fields)$(k).value=s[k];
-  stage.show(s,animate);thumbs();fitThumbs();sync();status();
+  resetArt();stage.show(s,animate);thumbs();fitThumbs();sync();status();
   const rail=$('thumbs'),item=rail.children[index];
   const r=rail.getBoundingClientRect(),q=item.getBoundingClientRect();
   if(q.bottom>r.bottom)rail.scrollTop+=q.bottom-r.bottom+10;
@@ -165,7 +165,7 @@ $('later').onclick=()=>action(()=>Model.reorder(deck.slides,index,++index));
 function add(duplicate){
   if(deck.slides.length>=100)return toast('max');
   action(()=>{
-    const slide=duplicate?{...current()}:{...Model.defaults,scene:6,title:t('placeholder'),align:ar?'right':'left'};
+    const slide=duplicate?structuredClone(current()):{...Model.defaults,scene:6,title:t('placeholder'),align:ar?'right':'left'};
     Model.change(deck.slides,()=>deck.slides.splice(++index,0,slide));
   });
   if(!duplicate){tab(false);$('title').focus();$('title').select()}
@@ -235,8 +235,8 @@ $('import').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   e.target.value='';
   try{
-    if(f.size>4000000)throw Error();
+    if(f.size>48000000)throw Error();
     load(Model.validate(JSON.parse(await f.text())));
   }catch{toast('error')}
 };
-tab(false);language();initCommands();
+const resetArt=initArt();tab(false);language();initCommands();

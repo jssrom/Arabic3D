@@ -163,3 +163,13 @@ dialog .row{justify-content:space-between;margin:0 0 12px 9px}
 .show #commands{display:none}
 @media(max-width:570px){#commandHint{width:100%}#commands{max-height:50dvh}}
 @media(min-width:871px) and (max-height:700px){#board{width:min(92cqw,calc((100cqh - 104px)*1.77778))}#commands{padding:5px 3%}}
+#artBar,#artEdit{display:flex;flex:none;align-items:center;gap:4px;overflow:auto;padding:3px 2%;font-size:12px;white-space:nowrap;background:#1a1b27;max-width:100%}
+#artEdit:empty,.show #artEdit,.show #artBar,.show .hitArt{display:none}
+#artBar button,#artEdit button{padding:6px 9px;flex:none;background:#ffffff09}
+#artEdit input{width:85px;flex:none;background:#303246;border:1px solid #68679a}
+#artEdit input[type=color]{width:34px}
+#artEdit input[type=text]{width:160px}
+.hitArt{position:absolute;touch-action:none;cursor:move;z-index:2}
+.hitArt:hover,.hitArt.chosen{outline:2px solid #72e7ea}
+.hitArt.chosen i{position:absolute;bottom:-7px;right:-7px;background:white;box-shadow:0 0 0 2px teal;width:15px;height:15px;border-radius:50%;cursor:nwse-resize}
+#commands #searchDeck{color:#95fff1;background:#184443;padding:6px 10px}

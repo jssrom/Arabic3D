@@ -45,3 +45,5 @@ body.show{background:black;overflow:hidden}
 @media(prefers-reduced-motion:reduce){.host.speaking:after{animation:none}}
 #controls button[aria-pressed=true]{background:#645299}
 @media(max-width:520px){#controls{gap:0;max-width:99vw}#controls button{padding:8px 6px;min-width:28px}#controls span{min-width:42px}}
+#stage>canvas.artwork,.mini>.artwork{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.copy{z-index:1}

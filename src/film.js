@@ -26,6 +26,7 @@ function renderShot(c,plan,time,images,drawWorld){
   c.translate(w*.28,h*.5);c.scale(z,z);c.translate(-w*.28,-h*.5);
   c.drawImage(images[s.scene],0,0,w,h);c.restore();
  }
+ if(s.tint||s.layers?.length)(typeof paintArt==='function'?paintArt:require('./layers').paintArt)(c,s,images.art||new Map());
  c.scale(w/1280,h/720);
  const center=s.align==='center',x=center?640:s.align==='right'?1190:90,width=center?1060:514;
  if(center){c.fillStyle='#0007';c.fillRect(0,0,1280,720)}
