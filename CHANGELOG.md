@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0
+
+Optional Wikipedia and Commons research with visible credits. Drag, resize, rotate and reorder art, import OBJ meshes and export silent video at 720p or 1080p.
+
 ## 0.5.0
 
 Create and revise slides with Arabic and English commands, paste structured notes, undo edits and recover the previous deck. See COMMANDS.md for supported commands and limits.
