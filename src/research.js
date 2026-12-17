@@ -108,9 +108,18 @@ async function research(request,progress){
  const origin='https://'+host+'/?curid='+first.pageid;
  const attribution=l('Wikipedia contributors · Excerpts, shortened','مساهمو ويكيبيديا · مقتطفات مختصرة')+'\n'+origin+'\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/';
  for(const [i,row] of rows.entries()){
-  const image=assigned.get(i)||pool.shift(),right=arab!==(i%2===1);
-  slides.push({...row,label:(first.title.slice(0,30)+' · '+(i+1)+'/'+rows.length),scene:7,transition:i?'wipe':'intro',size:.72,align:image?(right?'right':'left'):'center',notes:attribution+(image?'\n'+image.credit:''),layers:image?[{...image.layer,x:right?26:74,y:50}]:[],seconds:14});
-  if(image)refs.push({title:l('Image','الصورة')+' '+(i+1),body:image.credit});
+  // Unmatched pictures belong in the overview, not on a technical slide.
+  const group=i===0?pool:assigned.has(i)?[assigned.get(i)]:[];
+  const right=arab!==(i%2===1),art=[],credits=[];
+  const cols=group.length>2?2:1,lines=Math.ceil(group.length/cols);
+  for(const [j,image] of group.entries()){
+   const a=image.layer,scale=Math.min(1,(45/cols-2)/a.w,(79/lines-3)/a.h);
+   const x=(right?26:74)+(j%cols-(cols-1)/2)*45/cols,y=50+(Math.floor(j/cols)-(lines-1)/2)*79/lines;
+   art.push({...a,x,y,w:Math.max(2,a.w*scale),h:Math.max(2,a.h*scale)});
+   credits.push(image.credit);
+   refs.push({title:l('Slide','شريحة')+' '+(i+1)+(group.length>1?' / '+(j+1):''),body:image.credit});
+  }
+  slides.push({...row,label:(first.title.slice(0,30)+' · '+(i+1)+'/'+rows.length),scene:7,transition:i?'wipe':'intro',size:.72,align:art.length?(right?'right':'left'):'center',notes:[attribution,...credits].join('\n'),layers:art,seconds:14});
  }
  // Keep attribution visible in offline players and video, even without notes.
  const layers=[];
