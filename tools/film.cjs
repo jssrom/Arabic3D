@@ -5,6 +5,7 @@ async function main(){
  const [input,out='city.mp4']=process.argv.slice(2);
  const d=Model.validate(input&&input!=='--demo'?JSON.parse(fs.readFileSync(input,'utf8')):Story.demo());
  const plan=timeline(d.slides),fps=24,images=[];
+ images.art=await require("../src/layers").loadArt(d.slides,loadImage);
  for(const id of new Set(d.slides.map(s=>s.scene)))if(id<9)images[id]=await loadImage(id===8?Buffer.from(require('./gears')()):__dirname+'/../assets/'+id+'.webp');
  const canvas=createCanvas(1280,720),c=canvas.getContext('2d');
  const ff=spawn('ffmpeg',['-loglevel','error','-n','-f','rawvideo','-pix_fmt','rgba','-s','1280x720','-r',String(fps),'-i','pipe:0','-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-movflags','+faststart',out],{stdio:['pipe','ignore','inherit']});

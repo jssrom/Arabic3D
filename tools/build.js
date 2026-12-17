@@ -17,8 +17,8 @@ const pdf=['pdf.min.mjs','pdf.worker.min.mjs'].map(n=>fs.readFileSync('assets/'+
 const tokens={
   BASE:'/*\n'+read('assets/Noto-LICENSE.txt')+'\n'+read('assets/Inter-LICENSE.txt')+'\n'+read('LICENSE')+'\n*/\n'+css+'\n'+read('src/stage.css'),
   EDITOR:read('src/editor.css'),DATA:Object.entries(resources).map(([k,v])=>'const '+k+'='+JSON.stringify(v)+';').join('\n'),
-  RUNTIME:read('src/world.js')+'\n'+read('src/cues.js')+'\n'+read('src/motion.js')+'\n'+read('src/engine.js')+'\n'+read('src/player.js'),
-  APP:'/*'+read('assets/PDF-LICENSE.txt')+'*/\nconst PDFLIB='+JSON.stringify(pdf)+';const ENGINEERING='+read('examples/gear-ratio.json')+';\n'+['model','labels','story','film','record','crew','director','commands','app'].map(k=>read('src/'+k+'.js')).join('\n')
+  RUNTIME:read('src/layers.js')+'\n'+read('src/world.js')+'\n'+read('src/cues.js')+'\n'+read('src/motion.js')+'\n'+read('src/engine.js')+'\n'+read('src/player.js'),
+  APP:'/*'+read('assets/PDF-LICENSE.txt')+'*/\nconst PDFLIB='+JSON.stringify(pdf)+';const ENGINEERING='+read('examples/gear-ratio.json')+';\n'+['model','labels','story','film','record','crew','director','canvas','research','commands','app'].map(k=>read('src/'+k+'.js')).join('\n')
 };
 const output=read('src/editor.html').replace('<!--FRAME-->',()=>resources.FRAME).replace(/\/\*([A-Z]+)\*\//g,(_,k)=>tokens[k]);
 fs.mkdirSync('dist',{recursive:true});
